@@ -1637,7 +1637,7 @@ static int enter_cache(struct SECURITY_CONTEXT *scx,
 					cacheentry->pxdesc = pxcached;
 				} else {
 					cacheentry->valid = 0;
-					cacheentry = (struct CACHED_PERMISSIONS*)NULL;
+					res = -1;
 					goto out;
 				}
 				cacheentry->mode = pxdesc->mode & 07777;
@@ -1686,7 +1686,7 @@ static int enter_cache(struct SECURITY_CONTEXT *scx,
 							cacheentry->pxdesc = pxcached;
 						} else {
 							cacheentry->valid = 0;
-							cacheentry = (struct CACHED_PERMISSIONS*)NULL;
+							res = -1;
 							goto out;
 						}
 						cacheentry->mode = pxdesc->mode & 07777;
